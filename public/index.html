@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEON YARD</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='9' fill='none' stroke='%2338f6ff' stroke-width='3'/><circle cx='16' cy='16' r='2' fill='%23ff3df2'/></svg>">
+<link rel="stylesheet" href="/style.css">
+<script type="importmap">
+{ "imports": { "three": "/vendor/three/build/three.module.js", "three/addons/": "/vendor/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<!-- 시작 화면 -->
+<div id="menu" class="screen">
+  <div class="menu-card">
+    <div class="logo"><span class="l1">NEON</span><span class="l2">YARD</span></div>
+    <p class="tag">브라우저 멀티플레이 아레나 FPS · 프리포올</p>
+    <label class="field">
+      <span>콜사인</span>
+      <input id="name" maxlength="14" autocomplete="off" spellcheck="false" placeholder="이름 입력">
+    </label>
+    <button id="play">DEPLOY<i>▶</i></button>
+    <div id="status" class="status">서버 연결 중…</div>
+    <div class="keys">
+      <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 이동</div>
+      <div><kbd>Space</kbd> 점프</div>
+      <div><kbd>Shift</kbd> 대시</div>
+      <div><kbd>좌클릭</kbd> 사격</div>
+      <div><kbd>우클릭</kbd> 조준</div>
+      <div><kbd>R</kbd> 재장전</div>
+      <div><kbd>Tab</kbd> 점수판</div>
+      <div><kbd>Esc</kbd> 일시정지</div>
+    </div>
+    <label class="sens">마우스 감도 <input id="sens" type="range" min="0.4" max="3" step="0.05" value="1"><b id="sensv">1.00</b></label>
+  </div>
+</div>
+
+<!-- HUD -->
+<div id="hud" class="hidden">
+  <div id="crosshair"><i class="t"></i><i class="b"></i><i class="l"></i><i class="r"></i><em></em></div>
+  <div id="hitmarker"></div>
+  <div id="dmgdir"></div>
+  <div id="vignette"></div>
+  <div id="announce"></div>
+
+  <div id="vitals">
+    <div class="hp-num"><b id="hp">100</b><span>HP</span></div>
+    <div class="hp-bar"><i id="hpbar"></i></div>
+    <div class="dash"><span>DASH</span><div class="dash-bar"><i id="dashbar"></i></div></div>
+  </div>
+
+  <div id="ammo">
+    <div class="wname" id="wname"></div>
+    <div class="count"><b id="mag">30</b><span>/ ∞</span></div>
+    <div id="reloadbar"><i></i></div>
+  </div>
+
+  <div id="feed"></div>
+  <div id="topinfo"><span id="mapname"></span><span id="ping">— ms</span><span id="fps">— fps</span></div>
+  <div id="leader"></div>
+
+  <div id="board" class="hidden">
+    <h2>SCOREBOARD</h2>
+    <table><thead><tr><th></th><th>플레이어</th><th>K</th><th>D</th><th>K/D</th><th>PING</th></tr></thead><tbody id="boardrows"></tbody></table>
+  </div>
+
+  <div id="death" class="hidden">
+    <div class="d1">ELIMINATED</div>
+    <div class="d2">by <b id="killer"></b></div>
+    <div class="d3">재배치까지 <b id="respawn">3</b></div>
+  </div>
+</div>
+
+<div id="pause" class="screen hidden">
+  <div class="menu-card small">
+    <div class="logo sm"><span class="l1">PAUSED</span></div>
+    <button id="resume">RESUME<i>▶</i></button>
+    <p class="tag">클릭해서 복귀</p>
+  </div>
+</div>
+
+<script type="module" src="/main.js"></script>
+</body>
+</html>
